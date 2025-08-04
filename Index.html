@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KaranaBot Ultra Pro</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #0d0d0d;
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: #1a1a1a;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 0 20px #00ffd5;
+    }
+    h1 {
+      text-align: center;
+      color: #00ffd5;
+    }
+    select, input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    button {
+      background-color: #00ffd5;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .result {
+      background: #262626;
+      border-radius: 15px;
+      padding: 15px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚽ KaranaBot Ultra Pro Max</h1>
+
+    <label for="champ">🏆 Championnat</label>
+    <select id="champ">
+      <option value="Ligue 1">🇫🇷 Ligue 1</option>
+      <option value="Premier League">🏴‍☠️ Premier League</option>
+      <option value="Serie A">🇮🇹 Serie A</option>
+      <option value="La Liga">🇪🇸 La Liga</option>
+      <option value="Bundesliga">🇩🇪 Bundesliga</option>
+    </select>
+
+    <label for="coteOver">💥 Cote Over 2.5</label>
+    <input type="number" id="coteOver" placeholder="Ex: 1.85" step="0.01" />
+
+    <label for="coteBTTS">🤝 Cote BTTS</label>
+    <input type="number" id="coteBTTS" placeholder="Ex: 1.70" step="0.01" />
+
+    <label for="coteCorners">🎯 Cote Corner +9.5</label>
+    <input type="number" id="coteCorners" placeholder="Ex: 1.90" step="0.01" />
+
+    <label for="coteTirs">🚀 Cote Tirs +24.5</label>
+    <input type="number" id="coteTirs" placeholder="Ex: 1.85" step="0.01" />
+
+    <label for="coteFautes">❌ Cote Fautes +23.5</label>
+    <input type="number" id="coteFautes" placeholder="Ex: 1.95" step="0.01" />
+
+    <button onclick="analyser()">Lancer l’analyse IA</button>
+
+    <div class="result" id="resultat"></div>
+  </div>
+
+  <script>
+    function analyser() {
+      const over = parseFloat(document.getElementById("coteOver").value);
+      const btts = parseFloat(document.getElementById("coteBTTS").value);
+      const corners = parseFloat(document.getElementById("coteCorners").value);
+      const tirs = parseFloat(document.getElementById("coteTirs").value);
+      const fautes = parseFloat(document.getElementById("coteFautes").value);
+      const champ = document.getElementById("champ").value;
+
+      let output = `<strong>📊 Championnat :</strong> ${champ}<br/><br/>`;
+
+      function analyseCote(cote, label) {
+        if (cote <= 1.60) return `🔴 ${label} trop faible → Éviter<br/>`;
+        if (cote <= 1.80) return `🟠 ${label} moyenne → Vérifie les stats<br/>`;
+        if (cote <= 2.10) return `🟢 ${label} value possible<br/>`;
+        return `🟣 ${label} peut cacher un piège → Analyse cycle<br/>`;
+      }
+
+      output += analyseCote(over, "Over 2.5");
+      output += analyseCote(btts, "BTTS");
+      output += analyseCote(corners, "Corners +9.5");
+      output += analyseCote(tirs, "Tirs +24.5");
+      output += analyseCote(fautes, "Fautes +23.5");
+
+      // Simulation match fermé / ouvert
+      if (corners < 1.75 && tirs < 1.75) {
+        output += `<br/><strong>📉 Tendance : Match fermé</strong><br/>`;
+      } else if (corners > 1.80 && tirs > 1.80) {
+        output += `<br/><strong>📈 Tendance : Match ouvert</strong><br/>`;
+      }
+
+      document.getElementById("resultat").innerHTML = output;
+    }
+  </script>
+</body>
+</html>
